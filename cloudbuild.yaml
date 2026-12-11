@@ -19,14 +19,17 @@ steps:
     args:
       - 'run'
       - 'deploy'
-      - 'demo-app'
+      - 'cloudrun-demo-app'
       - '--image'
       - 'asia-south1-docker.pkg.dev/$PROJECT_ID/cloudrun-demo-repo/cloudrun-demo-app:$COMMIT_SHA'
       - '--region'
-      - 'us-central1'
+      - 'asia-south1'
       - '--platform'
       - 'managed'
+      - '--service-account'
+      - 'cloud-run-runtime@project-404d552c-4289-4148-a08.iam.gserviceaccount.com'
       - '--allow-unauthenticated'
+      - '--quiet'
 
 images:
   - 'asia-south1-docker.pkg.dev/$PROJECT_ID/cloudrun-demo-repo/cloudrun-demo-app:$COMMIT_SHA'
