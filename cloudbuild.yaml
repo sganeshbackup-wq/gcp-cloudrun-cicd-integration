@@ -4,14 +4,14 @@ steps:
     args:
       - 'build'
       - '-t'
-      - 'us-central1-docker.pkg.dev/$PROJECT_ID/demo-repo/demo-app:$COMMIT_SHA'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/cloudrun-demo-repo/cloudrun-demo-app:$COMMIT_SHA'
       - '.'
 
   # 2. Push the container image to Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'push'
-      - 'us-central1-docker.pkg.dev/$PROJECT_ID/demo-repo/demo-app:$COMMIT_SHA'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/cloudrun-demo-repo/cloudrun-demo-app:$COMMIT_SHA'
 
   # 3. Deploy the image to Cloud Run (creates a new revision)
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
@@ -21,7 +21,7 @@ steps:
       - 'deploy'
       - 'demo-app'
       - '--image'
-      - 'us-central1-docker.pkg.dev/$PROJECT_ID/demo-repo/demo-app:$COMMIT_SHA'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/cloudrun-demo-repo/cloudrun-demo-app:$COMMIT_SHA'
       - '--region'
       - 'us-central1'
       - '--platform'
@@ -29,7 +29,7 @@ steps:
       - '--allow-unauthenticated'
 
 images:
-  - 'us-central1-docker.pkg.dev/$PROJECT_ID/demo-repo/demo-app:$COMMIT_SHA'
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/cloudrun-demo-repo/cloudrun-demo-app:$COMMIT_SHA'
 
 options:
   logging: CLOUD_LOGGING_ONLY
