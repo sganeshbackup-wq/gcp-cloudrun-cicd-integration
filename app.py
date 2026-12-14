@@ -4,7 +4,7 @@ from flask import Flask
 app = Flask(__name__)
 
 # Change these values during your live demo!
-APP_VERSION = "v1.0"
+APP_VERSION = "v2.0"
 BANNER_COLOR = "#1a73e8"  # Blue for v1, change to "#0f9d58" (Green) for v2
 
 @app.route("/")
